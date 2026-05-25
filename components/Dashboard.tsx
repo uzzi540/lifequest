@@ -76,7 +76,7 @@ export function Dashboard({ initialXp, initialStreak, initialBestStreak, todayLo
   const nextReward = getNextReward(lvl)
   const totalTasks = CATEGORIES.reduce((s, c) => s + c.tasks.length, 0)
   const doneCount = doneTasks.size
-  const bossDoneCount = [...bossDone.values()].filter(Boolean).length
+  const bossDoneCount = Array.from(bossDone.values()).filter(Boolean).length
   const todayXp = logs.filter(l => l.date === 'Today').reduce((s, l) => s + l.xp, 0)
 
   const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
