@@ -1,0 +1,50 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+
+  xp          Int @default(0)
+  streak      Int @default(0)
+  bestStreak  Int @default(0)
+  lastActiveDate String? // "YYYY-MM-DD"
+
+  taskLogs  TaskLog[]
+  bossDone  BossProgress[]
+}
+
+model TaskLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      String   // "YYYY-MM-DD"
+  taskKey   String   // e.g. "cyber_0"
+  taskName  String
+  xp        Int
+  category  String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date, taskKey])
+}
+
+model BossProgress {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weekKey String // "YYYY-Www"
+  taskIndex Int
+  done   Boolean @default(false)
+
+  @@unique([userId, weekKey, taskIndex])
+}
